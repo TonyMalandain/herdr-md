@@ -88,6 +88,21 @@ mdh open README.md                  # a viewer to the right of the focused pane
 
 or from any script: `herdr-app do pane.split '{"direction":"right","mod":"herdr-md","props":{"file":"/abs/path.md"}}'`.
 
+### Or click a path in a terminal
+
+Ctrl-click (Cmd-click on macOS) a `.md`, `.markdown` or `.mdx` path printed in any
+terminal, such as a file your agent names in its reply. A viewer opens to the right of
+that terminal; if the tab already shows one viewer, the file opens in it and
+`Backspace` goes back. Other file types keep Herdr's usual opener.
+
+Herdr runs link handlers only on a layout you own. On a shipped layout (`main`,
+`terminals`, `win98`) clone it once; Herdr then lists the mod in that layout's
+`link_handlers` by itself:
+
+```sh
+herdr-app do layout.clone '{"name":"main","as":"my-main"}'
+```
+
 ### Or start in the picker
 
 ```sh

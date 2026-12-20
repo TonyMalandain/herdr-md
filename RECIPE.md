@@ -42,6 +42,7 @@ on the person's PATH, since opening files and every agent feature go through it:
 - Paragraph and cell text: `TextView.markdown` (inherits size and font, ignores parent color). Headings are plain text so they can be colored.
 - `render/render.mjs`: MathJax (`mathjax-full`, liteAdaptor, SVG output, `currentColor` → theme foreground) and `@mermaid-js/mermaid-cli`'s `renderMermaid` on one puppeteer browser using the installed Chrome-family app, PNG at 2× with transparent background and theme variables.
 - `mdh` (Python 3): `open`, `hl`, `focus`, `clear`, `show`, `sel`.
+- `link.js`: `handleLink` for `.md`/`.markdown`/`.mdx` paths clicked in a terminal (`link_handlers` in `mod.json`): reuses the tab's single viewer through shared `herdr-md.open`, else `pane.split` right of the clicked pane; remote paths return `"pass"`.
 - `herdr` APIs: `props`, `readTextFile`, `watchFolder`, `exec`, `theme`, `settings`, `home`, `nextCommand`, `panes`. Programs: `node`, `npm`, `cp`, `mkdir`, `sips`, `pbcopy`.
 
 ## Watch out
@@ -65,3 +66,4 @@ on the person's PATH, since opening files and every agent feature go through it:
 - `V j p` in the pane, then `mdh sel`, prints that file and line range.
 - `/` + a word tints matching blocks and `Enter` moves between them; clicking a heading folds its section.
 - Leaving the pane with the leader prefix (`ctrl-space h`) moves the keyboard on the first press.
+- On a personal layout, ctrl-clicking `docs/x.md` in a terminal opens it in a viewer beside that terminal; a second click in the same tab replaces the viewer's file.
